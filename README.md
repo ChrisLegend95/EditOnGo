@@ -1,3 +1,8 @@
+
+
+<img width="512" height="512" alt="EditOnGo_Logo" src="https://github.com/user-attachments/assets/4c3f7df7-3742-4529-b58c-b6126a3b4c11" />
+
+
 # EditOnGo — Multi-Track Video Editor (Perchance)
 
 A full in-browser NLE: multi-track timeline (V1/V2 + A1/A2), ruler, playhead,
