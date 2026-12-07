@@ -10746,7 +10746,9 @@
     // set up) instead of the empty default. Prefers the sample embedded in
     // index.html (window.EDITONGO_DEFAULT_SAMPLE) so it also works when the
     // generator is downloaded/opened as a single HTML file; falls back to the
-    // src/data/default-sample.json fetch, then to the legacy demo pack.
+    // src/data/default-sample.json fetch (Perchance layout), then to
+    // data/default-sample.json (standalone/GitHub Pages layout where the
+    // contents of src/ are served from the site root), then to the legacy demo pack.
     async _loadDefaultSample() {
       try {
         if (this.project.clips.size > 0) return;
@@ -10754,7 +10756,11 @@
         if (window.EDITONGO_DEFAULT_SAMPLE && window.EDITONGO_DEFAULT_SAMPLE.format === 'editongo-project') {
           data = window.EDITONGO_DEFAULT_SAMPLE;
         } else {
-          const res = await fetch('src/data/default-sample.json');
+          let res = null;
+          try {
+            res = await fetch('src/data/default-sample.json');
+          } catch (_) { res = null; }
+          if (!res || !res.ok) res = await fetch('data/default-sample.json');
           if (!res.ok) throw new Error('HTTP ' + res.status);
           data = await res.json();
         }
