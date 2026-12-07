@@ -1,0 +1,223 @@
+/**
+ * EditOnGo - Video Player & Canvas Preview Styling
+ */
+
+.player-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-app);
+  overflow: hidden;
+  position: relative;
+}
+
+.player-viewport {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.player-preview-card {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-panel);
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+#player-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Preview canvas view controls (zoom indicator + reset) */
+.preview-view-controls {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 3px 4px 3px 8px;
+  font-size: 11px;
+  font-family: 'SF Mono', Monaco, Consolas, 'Liberation Mono', Menlo, monospace;
+  color: #cbd5e1;
+  backdrop-filter: blur(4px);
+  user-select: none;
+  pointer-events: auto;
+}
+
+.preview-view-reset {
+  background: rgba(59, 130, 246, 0.25);
+  border: 1px solid rgba(96, 165, 250, 0.5);
+  color: #93c5fd;
+  font-size: 11px;
+  font-family: inherit;
+  border-radius: 4px;
+  padding: 2px 7px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.preview-view-reset:hover {
+  background: rgba(59, 130, 246, 0.45);
+  color: #fff;
+}
+
+.preview-view-reset.active {
+  background: rgba(250, 204, 21, 0.28);
+  border-color: rgba(250, 204, 21, 0.75);
+  color: #fde047;
+}
+
+.preview-view-reset.active:hover {
+  background: rgba(250, 204, 21, 0.42);
+  color: #fff;
+}
+
+/* --- TRANSPORT BAR --- */
+.player-transport-bar {
+  height: 48px;
+  background-color: var(--bg-header);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  gap: 16px;
+  z-index: 10;
+}
+
+.transport-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 180px;
+}
+
+.timecode-box {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: 'SF Mono', Monaco, Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 13px;
+  background-color: var(--bg-input);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.timecode-current {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.timecode-divider {
+  color: var(--text-muted);
+}
+
+.timecode-duration {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+/* Controls Center */
+.transport-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-play-main {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-hover), var(--accent-active));
+  color: #fff !important;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 10px var(--accent-glow);
+  transition: all 0.15s ease;
+}
+
+.btn-play-main:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 14px var(--accent-glow);
+}
+
+.btn-play-main:active {
+  transform: scale(0.95);
+}
+
+/* Controls Right */
+.transport-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 180px;
+  justify-content: flex-end;
+}
+
+.volume-control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.volume-slider {
+  width: 70px;
+  height: 4px;
+  -webkit-appearance: none;
+  background: var(--slider-track);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+/* Real-time VU Meter Bar */
+.vu-meter-box {
+  width: 6px;
+  height: 24px;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.vu-meter-bar {
+  width: 100%;
+  height: 0%;
+  background-color: var(--color-success);
+  transition: height 0.05s ease-out;
+}
+
