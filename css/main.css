@@ -2,6 +2,15 @@
  * EditOnGo - Modern Dark NLE Theme & Application Layout
  */
 
+/* Standalone correctness: on the open web (e.g. GitHub Pages) the UA rule
+ * `[hidden] { display: none }` loses to any author `display:` rule (such as
+ * `.app-loading-overlay { display: flex }`), which left the "Working…" overlay
+ * permanently visible. Inside Perchance the platform already forces `hidden`
+ * to win, so this just mirrors that behavior everywhere. */
+[hidden] {
+  display: none !important;
+}
+
 :root {
   --bg-app: #080b11;
   --bg-header: #0f141e;
