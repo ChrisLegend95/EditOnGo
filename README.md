@@ -1,6 +1,6 @@
 
 
-<img width="512" height="512" alt="EditOnGo_Logo" src="https://github.com/user-attachments/assets/4c3f7df7-3742-4529-b58c-b6126a3b4c11" />
+<img width="212" height="212" alt="EditOnGo_Logo" src="https://github.com/user-attachments/assets/4c3f7df7-3742-4529-b58c-b6126a3b4c11" />
 
 
 # EditOnGo — Multi-Track Video Editor (Perchance)
