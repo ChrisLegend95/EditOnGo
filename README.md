@@ -5,6 +5,8 @@ razor split, snap, undo/redo, canvas compositor with an 8-point + rotation gizmo
 WebAudio mixer with VU meter, media library (import / drag-drop / generated
 sample pack), inspector, and WebM export.
 
+Here is the link: https://chrislegend95.github.io/EditOnGo/
+
 ## How the page is served (IMPORTANT)
 
 The **served generator page is the ROOT `index.html`** (workspace root, not
